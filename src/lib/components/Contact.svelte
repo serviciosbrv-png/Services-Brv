@@ -12,6 +12,9 @@
     let status = $state('idle'); // 'idle' | 'sending' | 'success' | 'error'
     let errorMessage = $state('');
 
+    /**
+	 * @param {string} input
+	 */
     function sanitize(input) {
         return input.trim().replace(/[<>]/g, '');
     }
@@ -129,7 +132,7 @@
                             </svg>
                         </div>
                         <a
-                            href="mailto:rrodriguez.rrg28@gmail.com"
+                            href="mailto:vntho.spa@gmail.com"
                             class="transition-colors hover:text-cyan-400"
                         >
                             vntho.spa@gmail.com
