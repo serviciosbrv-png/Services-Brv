@@ -1,165 +1,104 @@
-<script>
-  // Puedes alternar o personalizar las líneas del snippet de código
-  const codeSnippet = [
-    { type: 'comment', text: '// byte-shift-foundry.config.ts' },
-    { type: 'keyword', text: 'export const' },
-    { type: 'variable', text: ' studio' },
-    { type: 'operator', text: ' = {' },
-    { type: 'property', text: '  name' },
-    { type: 'operator', text: ': ' },
-    { type: 'string', text: "'ByteShift Foundry'" },
-    { type: 'operator', text: ',' },
-    { type: 'property', text: '  coreServices' },
-    { type: 'operator', text: ': [' },
-    { type: 'string', text: "'Mobile Apps'" },
-    { type: 'operator', text: ', ' },
-    { type: 'string', text: "'Fullstack Web'" },
-    { type: 'operator', text: ', ' },
-    { type: 'string', text: "'Cloud & APIs'" },
-    { type: 'operator', text: '],' },
-    { type: 'property', text: '  status' },
-    { type: 'operator', text: ': ' },
-    { type: 'string', text: "'Ready to deploy'" },
-    { type: 'operator', text: '  architecture' },
-    { type: 'operator', text: ': ' },
-    { type: 'string', text: "'Scalable & High Performance'" },
-    { type: 'operator', text: '};' }
-  ];
-</script>
-
-<section id="hero" class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center overflow-hidden py-16 lg:py-24">
-  <!-- Efectos de fondo / Glow Gradients -->
-  <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
-  <div class="absolute top-1/2 -right-40 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
-  
-  <!-- Patrón de cuadrícula tenue -->
-  <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b15_1px,transparent_1px),linear-gradient(to_bottom,#1e293b15_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none"></div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-      
-      <!-- Columna Izquierda: Mensaje y CTA -->
-      <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-        
-        <!-- Badge de disponibilidad -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/60 shadow-inner">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="text-xs font-mono font-medium text-slate-300">Disponible para nuevos proyectos</span>
-        </div>
-
-        <!-- Titular Principal -->
-        <h1 class="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-tight">
-          Construimos soluciones digitales <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500">robustas y escalables</span>.
-        </h1>
-
-        <!-- Subtítulo -->
-        <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-          Ingeniería de software integral: desarrollo de aplicaciones móviles fluidas, arquitecturas web fullstack modernas y servicios backend preparados para crecer.
-        </p>
-
-        <!-- Botones de Acción -->
-        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-          <a
-            href="#contacto"
-            class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:brightness-110 active:scale-95 transition-all"
-          >
-            Iniciar Proyecto
-            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-            </svg>
-          </a>
-          <a
-            href="#proyectos"
-            class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 text-sm font-semibold text-slate-300 hover:text-white bg-slate-900/70 hover:bg-slate-800/80 border border-slate-700/80 rounded-xl transition-all"
-          >
-            Explorar Portafolio
-          </a>
-        </div>
-
-        <!-- Métricas / Indicadores rápidos -->
-        <div class="pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 text-center lg:text-left">
-          <div>
-            <div class="text-2xl sm:text-3xl font-bold font-mono text-cyan-400">100%</div>
-            <div class="text-xs font-medium text-slate-400 mt-0.5">Código a Medida</div>
-          </div>
-          <div>
-            <div class="text-2xl sm:text-3xl font-bold font-mono text-cyan-400">Cross-Platform</div>
-            <div class="text-xs font-medium text-slate-400 mt-0.5">Web & Mobile</div>
-          </div>
-          <div>
-            <div class="text-2xl sm:text-3xl font-bold font-mono text-cyan-400">End-to-End</div>
-            <div class="text-xs font-medium text-slate-400 mt-0.5">Fullstack Ready</div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Columna Derecha: Simulación de Editor / Terminal -->
-      <div class="lg:col-span-5 relative">
-        <div class="relative rounded-2xl bg-slate-900/90 border border-slate-800 shadow-2xl backdrop-blur-xl overflow-hidden font-mono text-xs sm:text-sm">
-          
-          <!-- Barra superior del editor -->
-          <div class="flex items-center justify-between px-4 py-3 bg-slate-950/70 border-b border-slate-800/80">
-            <div class="flex items-center gap-2">
-              <div class="w-3 h-3 rounded-full bg-rose-500/80"></div>
-              <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
-              <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-            </div>
-            <span class="text-slate-400 text-xs tracking-wide">foundry-core.ts</span>
-            <div class="w-12"></div>
-          </div>
-
-          <!-- Contenido del Código -->
-          <div class="p-6 space-y-1.5 leading-relaxed text-slate-300 overflow-x-auto">
-            <p class="text-slate-500">// Arquitectura del sistema</p>
-            <p>
-              <span class="text-cyan-400">const</span> <span class="text-yellow-300">stack</span> = &#123;
-            </p>
-            <p class="pl-4">
-              <span class="text-slate-400">mobile:</span> [<span class="text-emerald-400">'Flutter'</span>, <span class="text-emerald-400">'React Native'</span>],
-            </p>
-            <p class="pl-4">
-              <span class="text-slate-400">web:</span> [<span class="text-emerald-400">'Svelte'</span>, <span class="text-emerald-400">'Next.js'</span>, <span class="text-emerald-400">'Vue'</span>],
-            </p>
-            <p class="pl-4">
-              <span class="text-slate-400">backend:</span> [<span class="text-emerald-400">'Python'</span>, <span class="text-emerald-400">'PHP/Laravel'</span>, <span class="text-emerald-400">'Node'</span>],
-            </p>
-            <p class="pl-4">
-              <span class="text-slate-400">databases:</span> [<span class="text-emerald-400">'SQL'</span>, <span class="text-emerald-400">'Supabase'</span>, <span class="text-emerald-400">'Firebase'</span>]
-            </p>
-            <p>&#125;;</p>
-            <br />
-            <p class="text-slate-500">// Ejecución</p>
-            <p>
-              <span class="text-cyan-400">async function</span> <span class="text-blue-400">deployProject</span>() &#123;
-            </p>
-            <p class="pl-4">
-              <span class="text-cyan-400">await</span> foundry.<span class="text-blue-400">buildRobustSolution</span>(&#123;
-            </p>
-            <p class="pl-8">
-              cleanCode: <span class="text-amber-400">true</span>,
-            </p>
-            <p class="pl-8">
-              highPerformance: <span class="text-amber-400">true</span>
-            </p>
-            <p class="pl-4">&#125;);</p>
-            <p class="pl-4">
-              <span class="text-emerald-400">return</span> <span class="text-emerald-300">'Production Ready 🚀'</span>;
-            </p>
-            <p>&#125;</p>
-          </div>
-
-          <!-- Barra de estado inferior -->
-          <div class="px-4 py-2 bg-slate-950/80 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
-            <span class="flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-cyan-400"></span> UTF-8
-            </span>
-            <span>ByteShift Engine v1.0</span>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </div>
+<section
+	id="hero"
+	class="relative flex min-h-[calc(100vh-5rem)] items-center overflow-hidden border-b border-slate-800/80 py-16 lg:py-24"
+>
+	<div
+		class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#1e293b12_1px,transparent_1px),linear-gradient(to_bottom,#1e293b12_1px,transparent_1px)] bg-[size:4rem_4rem]"
+	></div>
+	<div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+		<div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+			<div class="space-y-6 text-center lg:col-span-7 lg:text-left">
+				<div
+					class="inline-flex items-center gap-2 rounded-full border border-slate-700/70 bg-slate-900 px-3.5 py-1.5"
+				>
+					<span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+					<span class="font-mono text-xs font-medium text-slate-300"
+						>Disponible para nuevos proyectos</span
+					>
+				</div>
+				<h1
+					class="text-4xl leading-tight font-extrabold tracking-tight text-white sm:text-5xl xl:text-6xl"
+				>
+					Software a medida para convertir procesos e ideas en <span class="text-cyan-400"
+						>productos que funcionan</span
+					>.
+				</h1>
+				<p
+					class="mx-auto max-w-2xl text-base leading-relaxed font-normal text-slate-400 sm:text-lg lg:mx-0"
+				>
+					Diseñamos y desarrollamos aplicaciones web, móviles y sistemas internos con un alcance
+					claro, entregas visibles y soporte después del lanzamiento.
+				</p>
+				<div
+					class="flex flex-col items-center justify-center gap-4 pt-2 sm:flex-row lg:justify-start"
+				>
+					<a
+						href="#contacto"
+						class="inline-flex w-full items-center justify-center rounded-xl bg-cyan-500 px-7 py-3.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 sm:w-auto"
+						>Iniciar proyecto</a
+					>
+					<a
+						href="#proyectos"
+						class="inline-flex w-full items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-7 py-3.5 text-sm font-semibold text-slate-300 transition-colors hover:border-slate-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 sm:w-auto"
+						>Ver proyecto destacado</a
+					>
+				</div>
+				<div class="grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-7 sm:grid-cols-3">
+					{#each ['Alcance claro desde el inicio', 'Entregas por hitos', 'Soporte post-lanzamiento'] as commitment}
+						<div
+							class="flex items-center justify-center gap-2 text-sm text-slate-300 lg:justify-start"
+						>
+							<span
+								class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-cyan-500/50 text-xs text-cyan-400"
+								>✓</span
+							>
+							<span>{commitment}</span>
+						</div>
+					{/each}
+				</div>
+			</div>
+			<div class="lg:col-span-5">
+				<article
+					class="overflow-hidden rounded-3xl border border-slate-700/80 bg-[#0d1421] shadow-2xl shadow-black/20"
+				>
+					<div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+						<span class="font-mono text-xs font-semibold tracking-wider text-cyan-400 uppercase"
+							>Proyecto destacado</span
+						>
+						<span class="rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-400"
+							>Aplicación Android</span
+						>
+					</div>
+					<div class="p-6 sm:p-8">
+						<div class="mb-7 flex items-center gap-4">
+							<div
+								class="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-500/40 bg-cyan-500/10 text-xl font-black text-cyan-300"
+							>
+								LS
+							</div>
+							<div>
+								<h2 class="text-2xl font-bold text-white">Luminos Sync</h2>
+								<p class="text-sm text-slate-400">Gestión y sincronización de citas</p>
+							</div>
+						</div>
+						<div class="space-y-3">
+							{#each ['Agenda centralizada', 'Sincronización en tiempo real', 'Notificaciones automatizadas'] as feature}
+								<div
+									class="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3 text-sm text-slate-300"
+								>
+									<span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span><span>{feature}</span>
+								</div>
+							{/each}
+						</div>
+						<div class="mt-7 flex flex-wrap gap-2 border-t border-slate-800 pt-5">
+							{#each ['Kotlin', 'Supabase', 'PostgreSQL'] as technology}<span
+									class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-xs text-slate-300"
+									>{technology}</span
+								>{/each}
+						</div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</div>
 </section>
