@@ -1,67 +1,64 @@
-<script>
+<script lang="ts">
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Hero from '$lib/components/Hero.svelte';
 	import Services from '$lib/components/Services.svelte';
-	import TechStack from '$lib/components/TechStack.svelte';
-	import Projects from '$lib/components/Projects.svelte';
+	import Development from '$lib/components/Development.svelte';
+	import Portfolio from '$lib/components/Portfolio.svelte';
+	import Reviews from '$lib/components/Reviews.svelte';
 	import Workflow from '$lib/components/Workflow.svelte';
 	import Contact from '$lib/components/Contact.svelte';
 	import Footer from '$lib/components/Footer.svelte';
-	import Clients from '$lib/components/Clients.svelte';
 	import FAQ from '$lib/components/FAQ.svelte';
+	let { data }: import('./$types').PageProps = $props();
 </script>
 
 <svelte:head>
 	<!-- Metadatos Básicos -->
-	<title>ByteShift Foundry</title>
+	<title>Servicio técnico computacional en Linares | BRV Services</title>
 	<meta
 		name="description"
-		content="Estudio de desarrollo de aplicaciones móviles, plataformas web Fullstack, APIs y soporte TI especializado para escalar tu negocio."
+		content="Diagnóstico, reparación y mantención de computadores en Linares. Soporte remoto en Chile y desarrollo de sitios web, aplicaciones y sistemas a medida."
 	/>
-	<meta
-		name="keywords"
-		content="desarrollo web, fullstack, desarrollo móvil, svelte, kotlin, supabase, soporte TI, APIs, diseño de software, ByteShift Foundry"
-	/>
-	<meta name="author" content="ByteShift Foundry" />
-	<meta name="theme-color" content="#080c14" />
+	<meta name="author" content="BRV Services" />
+	<meta name="theme-color" content="#100b18" />
 	<meta name="robots" content="index, follow" />
 
 	<!-- Open Graph / Facebook / LinkedIn -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://byteshiftfoundry.vercel.app/" />
-	<meta property="og:title" content="ByteShift Foundry | Desarrollo de Software" />
+	<meta property="og:title" content="BRV Services | Servicio técnico computacional" />
 	<meta
 		property="og:description"
-		content="Construimos plataformas web escalables, aplicaciones móviles nativas y arquitecturas backend robustas."
+		content="Diagnóstico, reparación y mantenimiento de computadores y notebooks."
 	/>
-	<meta property="og:image" content="https://byteshiftfoundry.vercel.app/og-image.png" />
-	<meta property="og:site_name" content="ByteShift Foundry" />
+	<meta property="og:site_name" content="BRV Services" />
 
 	<!-- Twitter / X -->
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:url" content="https://byteshiftfoundry.vercel.app/" />
-	<meta name="twitter:title" content="ByteShift Foundry | Arquitectura de Software" />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:title" content="BRV Services | Servicio técnico computacional" />
 	<meta
 		name="twitter:description"
-		content="Expertos en desarrollo Fullstack, Móvil e Infraestructura Cloud. Hablemos de tu próximo proyecto."
+		content="Cuéntanos qué le pasa a tu computador y solicita una evaluación."
 	/>
-	<meta name="twitter:image" content="https://byteshiftfoundry.vercel.app/og-image.png" />
 
 	<!-- Canonical URL para evitar penalizaciones por contenido duplicado -->
-	<link rel="canonical" href="https://byteshiftfoundry.vercel.app/" />
 </svelte:head>
 
-<div class="min-h-screen bg-[#0b0f17] text-slate-200">
+<div class="min-h-screen bg-[#0d0814] text-slate-200">
+	<a
+		href="#contenido"
+		class="sr-only z-[60] rounded-lg bg-violet-200 px-4 py-3 font-bold text-zinc-950 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+		>Saltar al contenido</a
+	>
 	<Navbar />
-	<main class="pt-20">
+	<main id="contenido" class="pt-20" tabindex="-1">
 		<Hero />
-		<Services />
-		<TechStack />
-		<Projects />
-		<Clients />
+		<Services topQuotes={data.topQuotes} />
+		<Development />
+		<Portfolio />
+		<Reviews />
 		<Workflow />
-		<Contact />
 		<FAQ />
+		<Contact />
 	</main>
 	<Footer />
 </div>

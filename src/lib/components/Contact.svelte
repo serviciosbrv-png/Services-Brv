@@ -1,11 +1,19 @@
 <script lang="ts">
-	import { PUBLIC_WEB3FORMS_ACCESS_KEY } from '$env/static/public';
+	import { env } from '$env/dynamic/public';
+	import { contactEmail, instagramUrl, whatsappUrl } from '$lib/contacts';
 	import { onMount } from 'svelte';
 	import { slide } from 'svelte/transition';
+
+	const accessKey = env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+	const canSend = Boolean(
+		accessKey &&
+		!['local-verification-placeholder', 'tu_clave_publica_de_web3forms'].includes(accessKey)
+	);
 
 	let step = $state(1);
 	let status = $state('idle');
 	let errorMessage = $state('');
+	let whatsappDraft = $state('');
 	let captchaToken = $state('');
 	let privacyAccepted = $state(false);
 	let botcheck = $state(false);
@@ -20,9 +28,9 @@
 	let form = $state({
 		name: '',
 		email: '',
-		company: '',
-		projectType: 'web',
-		budget: '1000-3000',
+		phone: '',
+		deviceType: 'Notebook',
+		model: '',
 		details: ''
 	});
 
@@ -44,6 +52,7 @@
 	}
 
 	onMount(() => {
+		if (!canSend) return;
 		const captchaWindow = window as Window & {
 			hcaptcha?: HCaptchaApi;
 			byteshiftCaptchaReady?: () => void;
@@ -90,15 +99,30 @@
 
 	function prevStep() {
 		errorMessage = '';
+		whatsappDraft = '';
 		if (step > 1) step--;
 	}
 
 	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
 
-		if (botcheck) return;
+		if (botcheck || status === 'sending' || status === 'success') return;
+		if (step < 3) {
+			nextStep();
+			return;
+		}
+		if (!form.details.trim()) {
+			errorMessage = 'Describe el problema del equipo.';
+			return;
+		}
 		if (!privacyAccepted) {
 			errorMessage = 'Debes aceptar la política de privacidad para continuar.';
+			return;
+		}
+		if (!canSend) {
+			const message = `Hola, BRV Services. Quisiera cotizar un servicio.\nNombre: ${form.name.trim()}\nCorreo: ${form.email.trim()}\nEquipo: ${form.deviceType}\nMarca y modelo: ${form.model.trim() || 'Sin indicar'}\nConsulta: ${form.details.trim()}`;
+			whatsappDraft = whatsappUrl + '?text=' + encodeURIComponent(message);
+			errorMessage = '';
 			return;
 		}
 		if (!captchaToken) {
@@ -114,26 +138,27 @@
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
 				body: JSON.stringify({
-					access_key: PUBLIC_WEB3FORMS_ACCESS_KEY,
-					subject: `[Brief ByteShift] Nuevo proyecto de ${form.name}`,
-					from_name: 'ByteShift Brief',
-					Nombre: form.name,
-					Email: form.email,
-					Empresa: form.company || 'No especificada',
-					Tipo_Proyecto: form.projectType,
-					Presupuesto_USD: form.budget,
-					Detalles: form.details,
+					access_key: accessKey,
+					subject: `[BRV Services] Solicitud de ${form.name}`,
+					from_name: 'BRV Services',
+					Nombre: form.name.trim(),
+					email: form.email.trim(),
+					Telefono: form.phone.trim() || 'No indicado',
+					Tipo_Equipo: form.deviceType,
+					Marca_Modelo: form.model.trim() || 'No indicado',
+					Falla_o_Servicio: form.details.trim(),
 					botcheck,
 					'h-captcha-response': captchaToken
 				})
 			});
 
 			const result = await response.json();
-			if (!result.success) throw new Error(result.message);
+			if (!response.ok || !result.success) throw new Error(result.message);
 			status = 'success';
 		} catch (error) {
 			status = 'error';
-			errorMessage = 'No pudimos enviar el brief. Inténtalo nuevamente o escríbenos por correo.';
+			errorMessage =
+				'No pudimos enviar tu solicitud. Inténtalo nuevamente o escríbenos por correo.';
 			const hcaptcha = (window as Window & { hcaptcha?: HCaptchaApi }).hcaptcha;
 			if (hcaptcha && captchaWidgetId !== undefined) hcaptcha.reset(captchaWidgetId);
 			captchaToken = '';
@@ -143,27 +168,34 @@
 
 <section
 	id="contacto"
-	class="overflow-hidden border-t border-slate-800/80 bg-[#080c14] py-16 lg:py-20"
+	class="overflow-hidden border-t border-slate-800/80 bg-[#100b18] py-16 lg:py-20"
 >
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
 			<div class="space-y-6 lg:sticky lg:top-32 lg:col-span-5">
-				<div
-					class="inline-flex items-center gap-2 rounded-full border border-cyan-800/50 bg-cyan-950/40 px-3 py-1 font-mono text-xs text-cyan-400"
-				>
-					<span>06 // CONECTAR</span>
-				</div>
 				<h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-					Cuéntanos qué necesitas construir.
+					Cotiza con BRV Services
 				</h2>
 				<p class="text-base leading-relaxed text-slate-400">
-					Completa el brief para evaluar el alcance inicial de tu idea. Si prefieres, puedes
-					escribirnos directamente por correo.
+					Cuéntanos qué le pasa a tu equipo para coordinar una revisión. Atendemos en Linares y
+					ofrecemos soporte remoto en todo Chile.
 				</p>
+				<div class="flex flex-wrap gap-3">
+					<a
+						href={whatsappUrl}
+						class="rounded-xl bg-violet-300 px-5 py-3 text-sm font-bold text-zinc-950 hover:bg-violet-200"
+						>WhatsApp · +56 9 5457 2203</a
+					>
+					<a
+						href={instagramUrl}
+						class="rounded-xl border border-violet-400/40 px-5 py-3 text-sm font-semibold text-violet-200 hover:bg-violet-950"
+						>Instagram</a
+					>
+				</div>
 				<div class="mt-8 space-y-5 border-t border-slate-800/80 pt-8">
 					<div class="group flex items-center gap-4 font-mono text-sm text-slate-300">
 						<div
-							class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-cyan-400 transition-colors group-hover:border-cyan-800"
+							class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/80 text-violet-400 transition-colors group-hover:border-violet-800"
 						>
 							<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
 								><path
@@ -174,8 +206,8 @@
 								/></svg
 							>
 						</div>
-						<a href="mailto:vntho.spa@gmail.com" class="transition-colors hover:text-cyan-400"
-							>vntho.spa@gmail.com</a
+						<a href={'mailto:' + contactEmail} class="transition-colors hover:text-violet-400"
+							>{contactEmail}</a
 						>
 					</div>
 					<div class="flex items-center gap-4 font-mono text-sm text-slate-300">
@@ -184,19 +216,19 @@
 						>
 							<span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
 						</div>
-						<span>Disponibilidad para nuevos desarrollos</span>
+						<span>Linares, Región del Maule</span>
 					</div>
 				</div>
 			</div>
 
 			<div class="lg:col-span-7">
 				<div class="mb-6 flex items-center justify-between">
-					<span class="font-mono text-xs tracking-wider text-cyan-400">PASO {step} DE 3</span>
+					<span class="font-mono text-xs tracking-wider text-violet-400">PASO {step} DE 3</span>
 					<div
 						class="h-1.5 w-2/3 overflow-hidden rounded-full border border-slate-800 bg-slate-900"
 					>
 						<div
-							class="h-full bg-cyan-500 transition-all duration-500 ease-out"
+							class="h-full bg-violet-500 transition-all duration-500 ease-out"
 							style="width: {(step / 3) * 100}%"
 						></div>
 					</div>
@@ -204,6 +236,7 @@
 
 				<form
 					onsubmit={handleSubmit}
+					oninput={() => (whatsappDraft = '')}
 					class="flex min-h-[420px] flex-col justify-between rounded-3xl border border-slate-800/80 bg-slate-900/40 p-6 shadow-2xl sm:p-10"
 				>
 					<input
@@ -229,9 +262,9 @@
 									/></svg
 								>
 							</div>
-							<h3 class="mb-2 text-2xl font-bold text-white">¡Requerimiento recibido!</h3>
+							<h3 class="mb-2 text-2xl font-bold text-white">¡Solicitud recibida!</h3>
 							<p class="text-slate-400">
-								Revisaremos los detalles y te contactaremos a la brevedad.
+								Revisaremos los detalles y te responderemos al correo que indicaste.
 							</p>
 						</div>
 					{:else}
@@ -253,7 +286,7 @@
 												required
 												autocomplete="name"
 												placeholder="Ej. Juan Pérez"
-												class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3.5 text-white transition-all outline-none placeholder:text-slate-600 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
+												class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3.5 text-white transition-all outline-none placeholder:text-slate-400 focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
 											/>
 										</div>
 										<div>
@@ -269,21 +302,21 @@
 												required
 												autocomplete="email"
 												placeholder="correo@ejemplo.com"
-												class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3.5 text-white transition-all outline-none placeholder:text-slate-600 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
+												class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3.5 text-white transition-all outline-none placeholder:text-slate-400 focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
 											/>
 										</div>
 										<div>
 											<label
-												for="contact-company"
+												for="contact-phone"
 												class="mb-2 block font-mono text-xs tracking-wider text-slate-400 uppercase"
-												>Empresa <span class="text-slate-600">(opcional)</span></label
+												>Teléfono <span class="text-slate-600">(opcional)</span></label
 											><input
-												id="contact-company"
-												name="company"
-												type="text"
-												bind:value={form.company}
-												autocomplete="organization"
-												class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3.5 text-white transition-all outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
+												id="contact-phone"
+												name="phone"
+												type="tel"
+												bind:value={form.phone}
+												autocomplete="tel"
+												class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3.5 text-white transition-all outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
 											/>
 										</div>
 									</div>
@@ -292,58 +325,57 @@
 
 							{#if step === 2}
 								<div in:slide={{ duration: 300 }}>
-									<h3 class="mb-6 text-xl font-bold text-white">Alcance del proyecto</h3>
+									<h3 class="mb-6 text-xl font-bold text-white">Datos del equipo</h3>
 									<div class="space-y-6">
 										<fieldset>
 											<legend
 												class="mb-3 block font-mono text-xs tracking-wider text-slate-400 uppercase"
-												>Tipo de desarrollo</legend
+												>Tipo de equipo</legend
 											>
 											<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-												{#each [{ v: 'web', l: 'Plataforma web' }, { v: 'mobile', l: 'App móvil' }, { v: 'api', l: 'Backend / API' }, { v: 'consulting', l: 'Soporte TI' }] as type}
+												{#each ['Notebook', 'PC de escritorio', 'Otro equipo'] as type}
 													<label
-														class="flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors {form.projectType ===
-														type.v
-															? 'border-cyan-500 bg-cyan-950/30'
+														class="flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-colors focus-within:ring-2 focus-within:ring-violet-500 {form.deviceType ===
+														type
+															? 'border-violet-500 bg-violet-950/30'
 															: 'border-slate-800 bg-slate-950/50 hover:border-slate-700'}"
 													>
 														<input
 															type="radio"
-															name="projectType"
-															value={type.v}
-															bind:group={form.projectType}
+															name="deviceType"
+															value={type}
+															bind:group={form.deviceType}
 															class="sr-only"
 														/>
 														<span
-															class="flex h-4 w-4 items-center justify-center rounded-full border {form.projectType ===
-															type.v
-																? 'border-cyan-400'
+															class="flex h-4 w-4 items-center justify-center rounded-full border {form.deviceType ===
+															type
+																? 'border-violet-400'
 																: 'border-slate-600'}"
-															>{#if form.projectType === type.v}<span
-																	class="h-2 w-2 rounded-full bg-cyan-400"
+															>{#if form.deviceType === type}<span
+																	class="h-2 w-2 rounded-full bg-violet-400"
 																></span>{/if}</span
 														>
-														<span class="text-sm font-medium text-slate-200">{type.l}</span>
+														<span class="text-sm font-medium text-slate-200">{type}</span>
 													</label>
 												{/each}
 											</div>
 										</fieldset>
 										<div>
 											<label
-												for="contact-budget"
+												for="contact-model"
 												class="mb-3 block font-mono text-xs tracking-wider text-slate-400 uppercase"
-												>Presupuesto estimado (USD)</label
-											><select
-												id="contact-budget"
-												name="budget"
-												bind:value={form.budget}
-												class="w-full appearance-none rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-4 text-white transition-all outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
-												><option value="<1000">Menos de $1.000</option><option value="1000-3000"
-													>$1.000 – $3.000</option
-												><option value="3000-10000">$3.000 – $10.000</option><option value=">10000"
-													>Más de $10.000</option
-												></select
+												>Marca y modelo (opcional)</label
 											>
+											<input
+												id="contact-model"
+												name="model"
+												type="text"
+												bind:value={form.model}
+												maxlength="120"
+												placeholder="Ej. Lenovo IdeaPad 3"
+												class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-4 text-white transition-all outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
+											/>
 										</div>
 									</div>
 								</div>
@@ -351,11 +383,11 @@
 
 							{#if step === 3}
 								<div in:slide={{ duration: 300 }}>
-									<h3 class="mb-6 text-xl font-bold text-white">Detalles del proyecto</h3>
+									<h3 class="mb-6 text-xl font-bold text-white">Cuéntanos qué le pasa</h3>
 									<label
 										for="contact-details"
 										class="mb-2 block font-mono text-xs tracking-wider text-slate-400 uppercase"
-										>Describe las funcionalidades clave</label
+										>Describe la falla o el servicio que necesitas</label
 									>
 									<textarea
 										id="contact-details"
@@ -364,19 +396,19 @@
 										required
 										maxlength="3000"
 										rows="5"
-										placeholder="Ej.: registro de usuarios, panel de administración e integración de pagos…"
-										class="w-full resize-none rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-4 text-white transition-all outline-none placeholder:text-slate-600 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
+										placeholder="Ej.: desde ayer mi notebook enciende, pero la pantalla queda negra."
+										class="w-full resize-none rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-4 text-white transition-all outline-none placeholder:text-slate-400 focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
 									></textarea>
 									<label class="mt-5 flex items-start gap-3 text-sm leading-relaxed text-slate-400"
 										><input
 											type="checkbox"
 											bind:checked={privacyAccepted}
 											required
-											class="mt-1 rounded border-slate-700 bg-slate-950 text-cyan-500 focus:ring-cyan-500"
+											class="mt-1 rounded border-slate-700 bg-slate-950 text-violet-500 focus:ring-violet-500"
 										/><span
 											>Acepto la <a
 												href="/privacidad"
-												class="text-cyan-400 underline decoration-cyan-800 underline-offset-4 hover:text-cyan-300"
+												class="text-violet-400 underline decoration-violet-800 underline-offset-4 hover:text-violet-300"
 												>política de privacidad</a
 											> y el tratamiento de mis datos para responder esta solicitud.</span
 										></label
@@ -384,8 +416,8 @@
 								</div>
 							{/if}
 							<div
-								class:hidden={step !== 3}
-								aria-hidden={step !== 3}
+								class:hidden={step !== 3 || !canSend}
+								aria-hidden={step !== 3 || !canSend}
 								class="mt-5 rounded-xl border border-slate-800 bg-slate-950/30 p-4"
 							>
 								<p class="mb-3 text-sm font-medium text-slate-300">Verificación antispam</p>
@@ -411,12 +443,26 @@
 								<button
 									type="submit"
 									disabled={status === 'sending'}
-									class="rounded-xl bg-cyan-500 px-8 py-2.5 font-semibold text-slate-950 transition-colors hover:bg-cyan-400 disabled:opacity-50"
-									>{status === 'sending' ? 'Enviando…' : 'Enviar requerimiento'}</button
+									class="rounded-xl bg-violet-300 px-8 py-2.5 font-semibold text-slate-950 transition-colors hover:bg-violet-200 disabled:opacity-50"
+									>{status === 'sending'
+										? 'Enviando…'
+										: canSend
+											? 'Enviar solicitud'
+											: 'Preparar WhatsApp'}</button
 								>
 							{/if}
 						</div>
 
+						{#if whatsappDraft}
+							<p class="mt-4 text-sm text-slate-300">
+								Tu mensaje está listo. Revísalo y envíalo desde WhatsApp.
+							</p>
+							<a
+								href={whatsappDraft}
+								class="mt-3 self-start rounded-xl bg-violet-300 px-5 py-3 text-sm font-bold text-zinc-950 hover:bg-violet-200"
+								>Abrir mensaje en WhatsApp</a
+							>
+						{/if}
 						{#if errorMessage}<p
 								role="alert"
 								class="mt-4 rounded-lg border border-rose-500/20 bg-rose-500/10 py-2 text-center font-mono text-sm text-rose-400"

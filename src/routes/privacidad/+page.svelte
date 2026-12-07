@@ -4,18 +4,19 @@
 </script>
 
 <svelte:head>
-	<title>Política de privacidad | ByteShift Foundry</title>
+	<title>Política de privacidad | BRV Services</title>
 	<meta
 		name="description"
-		content="Política de privacidad y tratamiento de datos personales de ByteShift Foundry."
+		content="Política de privacidad y tratamiento de datos personales de BRV Services."
 	/>
-	<link rel="canonical" href="https://byteshiftfoundry.vercel.app/privacidad" />
 </svelte:head>
 
-<div class="min-h-screen bg-[#0b0f17] text-slate-200">
+<div class="min-h-screen bg-[#0d0814] text-slate-200">
 	<Navbar />
 	<main class="mx-auto max-w-4xl px-4 pt-32 pb-20 sm:px-6 lg:px-8">
-		<a href="/" class="text-sm font-medium text-cyan-400 hover:text-cyan-300">Volver al inicio</a>
+		<a href="/" class="text-sm font-medium text-violet-400 hover:text-violet-300"
+			>Volver al inicio</a
+		>
 		<h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
 			Política de privacidad
 		</h1>
@@ -25,18 +26,19 @@
 			<section>
 				<h2 class="text-2xl font-bold text-white">1. Responsable del tratamiento</h2>
 				<p class="mt-3">
-					ByteShift Foundry es responsable del tratamiento de los datos enviados mediante este
-					sitio. Para consultas relacionadas con privacidad puedes escribir a <a
-						href="mailto:vntho.spa@gmail.com"
-						class="text-cyan-400 underline underline-offset-4">vntho.spa@gmail.com</a
+					BRV Services es responsable del tratamiento de los datos enviados mediante este sitio.
+					Para consultas relacionadas con privacidad puedes escribir a <a
+						href="mailto:serviciosbrv@gmail.com"
+						class="text-violet-400 underline underline-offset-4">serviciosbrv@gmail.com</a
 					>.
 				</p>
 			</section>
 			<section>
 				<h2 class="text-2xl font-bold text-white">2. Datos que recopilamos</h2>
 				<p class="mt-3">
-					El formulario puede recopilar tu nombre, correo electrónico, empresa, tipo de proyecto,
-					presupuesto estimado y la información que incluyas en la descripción del requerimiento.
+					El formulario puede recopilar tu nombre, correo electrónico, teléfono opcional, el tipo de
+					equipo, la marca y modelo si los indicas y la descripción de la falla o del servicio
+					solicitado.
 				</p>
 			</section>
 			<section>
@@ -62,7 +64,9 @@
 					El formulario utiliza Web3Forms para procesar y reenviar el mensaje. Este proveedor opera
 					infraestructura en Estados Unidos y puede procesar datos técnicos necesarios para prestar
 					el servicio y prevenir abuso. La verificación antispam utiliza hCaptcha, que puede tratar
-					información técnica de acuerdo con sus propias políticas.
+					información técnica de acuerdo con sus propias políticas. Si eliges WhatsApp, el sitio
+					prepara un borrador con los datos de tu consulta y puedes revisarlo antes de enviarlo
+					desde esa plataforma.
 				</p>
 			</section>
 			<section>

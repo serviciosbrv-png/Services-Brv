@@ -4,9 +4,11 @@
 
 	const navLinks = [
 		{ name: 'Servicios', href: '/#servicios' },
-		{ name: 'Tecnologías', href: '/#stack' },
-		{ name: 'Proyecto', href: '/#proyectos' },
-		{ name: 'Proceso', href: '/#proceso' }
+		{ name: 'Desarrollo', href: '/#desarrollo' },
+		{ name: 'Portafolio', href: '/#portafolio' },
+		{ name: 'Reseñas', href: '/#clientes' },
+		{ name: 'Cómo funciona', href: '/#proceso' },
+		{ name: 'Preguntas', href: '/#faq' }
 	];
 
 	function toggleMenu() {
@@ -19,38 +21,40 @@
 </script>
 
 <header
-	class="fixed top-0 right-0 left-0 z-50 border-b border-slate-800/80 bg-[#0b0f17]/80 backdrop-blur-md transition-all duration-300"
+	class="fixed top-0 right-0 left-0 z-50 border-b border-violet-300/15 bg-[#0d0814]/90 backdrop-blur-md transition-all duration-300"
 >
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div class="flex h-20 items-center justify-between">
 			<!-- Brand Logo -->
 			<a
 				href="/"
-				class="group flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400"
+				class="group flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400"
 			>
-				<div
-					class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500 font-mono text-lg font-bold text-slate-950 transition-colors group-hover:bg-cyan-400"
-				>
-					&gt;_
-				</div>
+				<img
+					src="/brv/logo.png"
+					alt=""
+					width="48"
+					height="48"
+					class="size-12 rounded-lg border border-violet-400/30 object-cover"
+				/>
 				<div class="flex flex-col">
 					<span
-						class="text-xl font-bold tracking-tight text-white transition-colors group-hover:text-cyan-400"
+						class="text-xl font-bold tracking-tight text-white transition-colors group-hover:text-violet-400"
 					>
-						ByteShift<span class="text-cyan-500">.</span>
+						BRV
 					</span>
 					<span class="-mt-1 font-mono text-[10px] tracking-widest text-slate-400 uppercase">
-						Foundry
+						Services
 					</span>
 				</div>
 			</a>
 
 			<!-- Desktop Navigation -->
-			<nav class="hidden items-center gap-8 md:flex">
+			<nav class="hidden items-center gap-5 lg:flex xl:gap-8">
 				{#each navLinks as link}
 					<a
 						href={link.href}
-						class="py-1 text-sm font-medium text-slate-300 transition-colors hover:text-cyan-400"
+						class="py-1 text-sm font-medium text-slate-300 transition-colors hover:text-violet-400"
 					>
 						{link.name}
 					</a>
@@ -58,22 +62,18 @@
 			</nav>
 
 			<!-- Desktop CTA Action -->
-			<div class="hidden items-center md:flex">
-				<a
-					href="/#contacto"
-					class="relative inline-flex items-center justify-center rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
-				>
-					Iniciar Proyecto
-				</a>
+			<div class="hidden items-center lg:flex">
+				<a href="/#contacto" class="brv-button brv-button-primary"> Cotizar servicio </a>
 			</div>
 
 			<!-- Mobile Menu Button -->
-			<div class="flex md:hidden">
+			<div class="flex lg:hidden">
 				<button
 					onclick={toggleMenu}
 					type="button"
-					aria-label="Abrir menú"
-					class="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-800/60 hover:text-white focus:outline-none"
+					aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+					aria-expanded={isMenuOpen}
+					class="grid size-11 place-items-center rounded-lg text-slate-300 transition-colors hover:bg-slate-800/60 hover:text-white focus-visible:outline-2 focus-visible:outline-violet-400"
 				>
 					{#if !isMenuOpen}
 						<!-- Hamburger Icon -->
@@ -103,8 +103,9 @@
 
 	<!-- Mobile Dropdown Menu -->
 	{#if isMenuOpen}
-		<div
-			class="space-y-3 border-b border-slate-800 bg-[#0b0f17]/95 px-4 pt-3 pb-6 backdrop-blur-xl md:hidden"
+		<nav
+			aria-label="Navegación móvil"
+			class="space-y-3 border-b border-slate-800 bg-[#0d0814]/95 px-4 pt-3 pb-6 backdrop-blur-xl lg:hidden"
 		>
 			{#each navLinks as link}
 				<a
@@ -116,14 +117,10 @@
 				</a>
 			{/each}
 			<div class="pt-2">
-				<a
-					href="/#contacto"
-					onclick={closeMenu}
-					class="flex w-full items-center justify-center rounded-lg bg-cyan-500 px-4 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-400"
-				>
-					Iniciar Proyecto
+				<a href="/#contacto" onclick={closeMenu} class="brv-button brv-button-primary">
+					Cotizar servicio
 				</a>
 			</div>
-		</div>
+		</nav>
 	{/if}
 </header>

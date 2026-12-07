@@ -1,42 +1,29 @@
-# sv
+# BRV Services
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Sitio de servicio técnico computacional de BRV Services en Linares, Región del Maule.
 
-## Creating a project
+## Desarrollo local
 
-If you're seeing this, you've probably already done this step. Congrats!
+Usa Node.js 24 y pnpm 10. Desde la carpeta del proyecto:
 
-```sh
-# create a new project
-npx sv create my-app
+```powershell
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-To recreate this project with the same configuration:
+Abre http://localhost:5173. Para habilitar las solicitudes en línea, copia `.env.example` a `.env`, reemplaza `PUBLIC_WEB3FORMS_ACCESS_KEY` por la clave de acceso de tu formulario de Web3Forms y reinicia Vite. Configura hCaptcha en Web3Forms. Con el valor de ejemplo o sin la variable, el formulario prepara un borrador para que el cliente lo revise y envíe por WhatsApp.
 
-```sh
-# recreate this project
-pnpm dlx sv@0.17.0 create --template minimal --types ts --add tailwindcss="plugins:typography,forms" prettier --install pnpm byteShift
+## Verificación y producción
+
+```powershell
+pnpm check
+pnpm build
 ```
 
-## Developing
+El adaptador genera el despliegue para Vercel. Configura la misma variable de entorno en Vercel antes de compilar. En Windows, el empaquetado local requiere permisos para crear enlaces simbólicos.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Top 3 de cotizaciones
 
-```sh
-npm run dev
+El ranking cuenta clics acumulados en los botones de servicios y packs que están disponibles. El desarrollo local guarda un registro en `.brv-quote-clicks.log`. Cada entrada contiene solo el nombre de la opción elegida.
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+En Vercel, configura `BRV_REDIS_REST_URL` y `BRV_REDIS_REST_TOKEN` como variables privadas con la URL REST y el token de una base Upstash Redis. Sin esa configuración, los botones abren WhatsApp y el sitio omite el ranking. El ranking aparece con el primer clic y muestra hasta tres opciones.

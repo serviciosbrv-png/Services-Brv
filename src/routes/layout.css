@@ -9,3 +9,62 @@ html {
 section[id] {
 	scroll-margin-top: 5rem;
 }
+
+@layer components {
+	.brv-hero {
+		background:
+			radial-gradient(ellipse at 85% 25%, #4c1d954d, transparent 52%),
+			linear-gradient(160deg, #140c20, #0d0814 65%);
+	}
+
+	.brv-card {
+		border: 1px solid #a78bfa38;
+		background: linear-gradient(145deg, #21162e, #191122);
+		transition: border-color 160ms ease;
+	}
+
+	.brv-card:focus-within {
+		border-color: #c4b5fd99;
+	}
+
+	.brv-button {
+		display: inline-flex;
+		min-height: 2.75rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0.75rem;
+		padding: 0.625rem 1rem;
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+
+	.brv-button-primary {
+		background: #c4b5fd;
+		color: #160c24;
+	}
+
+	.brv-button-primary:hover {
+		background: #ddd6fe;
+	}
+
+	.brv-button-secondary {
+		border: 1px solid #a78bfa70;
+		color: #ede9fe;
+	}
+
+	.brv-button-secondary:hover {
+		background: #4c1d9555;
+		border-color: #c4b5fd;
+	}
+}
+
+:where(a, button, summary):focus-visible {
+	outline: 2px solid #ad83fc;
+	outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}

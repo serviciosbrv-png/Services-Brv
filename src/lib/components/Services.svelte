@@ -1,141 +1,132 @@
-<script>
-	const services = [
-		{
-			icon: 'mobile',
-			title: 'Desarrollo Móvil',
-			subtitle: 'iOS & Android',
-			description:
-				'Aplicaciones móviles fluidas, reactivas y de alto rendimiento. Arquitectura limpia, consumo de APIs y sincronización en tiempo real.',
-			tags: ['Flutter', 'React Native', 'Kotlin', 'Android Studio']
-		},
-		{
-			icon: 'web',
-			title: 'Desarrollo Web & Fullstack',
-			subtitle: 'Frontend & Backend',
-			description:
-				'Plataformas web a medida, dashboards administrativos y landing pages optimizadas para velocidad, SEO y conversión.',
-			tags: ['Svelte', 'React', 'Next.js', 'Vue.js', 'Astro']
-		},
-		{
-			icon: 'database',
-			title: 'Backend & Bases de Datos',
-			subtitle: 'APIs & Arquitectura',
-			description:
-				'Diseño e implementación de REST APIs seguras, modelado relacional y no relacional, optimización de queries y lógica de negocio.',
-			tags: ['Python', 'PHP / Laravel', 'SQL / MariaDB', 'Supabase', 'Firebase']
-		},
-		{
-			icon: 'infrastructure',
-			title: 'Infraestructura & Soporte TI',
-			subtitle: 'Cloud & Continuidad',
-			description:
-				'Configuración de entornos de producción, gestión de dominios con Cloudflare, despliegues continuos y soporte técnico especializado.',
-			tags: ['Cloudflare', 'Git', 'Postman', 'Soporte TI']
-		}
-	];
+<script lang="ts">
+	import { packs, promotionsAreActive, technicalServiceGroups } from '$lib/quote-catalog';
+	import QuoteLink from './QuoteLink.svelte';
+
+	let { topQuotes }: { topQuotes: { name: string; clicks: number }[] } = $props();
+	const showPromotions = promotionsAreActive();
 </script>
 
-<section id="servicios" class="relative border-t border-slate-800/80 bg-[#080c14] py-20 lg:py-28">
-	<div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<!-- Encabezado de Sección -->
-		<div class="mb-16 max-w-3xl">
-			<div
-				class="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-800/50 bg-cyan-950/60 px-3 py-1 font-mono text-xs text-cyan-400"
-			>
-				<span>01 // CAPACIDADES</span>
-			</div>
-			<h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-				Servicios diseñados para construir productos digitales de alto impacto.
-			</h2>
-			<p class="mt-4 text-base leading-relaxed text-slate-400 sm:text-lg">
-				Soluciones integrales de software que combinan experiencia de usuario ágil, código
-				mantenible y arquitecturas preparadas para escalar.
-			</p>
-		</div>
-
-		<!-- Grilla de Tarjetas de Servicio -->
-		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-			{#each services as service}
-				<div
-					class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 p-8 shadow-xl transition-all duration-300 hover:border-cyan-500/50 hover:bg-slate-900/90"
+<section id="servicios" class="border-y border-zinc-800 bg-[#100b18] py-20 lg:py-24">
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+			Servicios y precios
+		</h2>
+		<p class="mt-3 max-w-2xl text-zinc-300">
+			Atención en Linares y soporte remoto en todo Chile. Precios en pesos chilenos.
+		</p>
+		<nav aria-label="Categorías de servicios" class="mt-6 flex flex-wrap gap-2">
+			{#each technicalServiceGroups as group (group.id)}
+				<a
+					href={'#' + group.id}
+					class="inline-flex min-h-11 items-center rounded-full border border-violet-300/25 px-3 text-sm font-semibold text-violet-100 hover:bg-violet-900/40"
+					>{group.title}</a
 				>
-					<!-- Gradiente de fondo en Hover -->
-					<div
-						class="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-cyan-500/10 blur-2xl transition-all duration-500 group-hover:bg-cyan-500/20"
-					></div>
+			{/each}
+			{#if showPromotions}
+				<a
+					href="#packs-promocionales"
+					class="inline-flex min-h-11 items-center rounded-full border border-violet-300/40 bg-violet-950/45 px-3 text-sm font-semibold text-violet-100 hover:bg-violet-900/50"
+					>Packs promocionales</a
+				>
+			{/if}
+		</nav>
 
-					<div>
-						<!-- Icono y Subtítulo -->
-						<div class="mb-6 flex items-center justify-between">
-							<div
-								class="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-800 text-cyan-400 transition-colors group-hover:border-cyan-400/50 group-hover:text-cyan-300"
+		<div class="mt-8 space-y-4">
+			{#each technicalServiceGroups as group (group.id)}
+				<section
+					id={group.id}
+					aria-labelledby={group.id + '-titulo'}
+					class="brv-card overflow-hidden rounded-2xl lg:grid lg:grid-cols-[14rem_minmax(0,1fr)]"
+				>
+					<h3
+						id={group.id + '-titulo'}
+						class="border-b border-violet-300/15 bg-violet-950/30 px-4 py-4 text-base font-bold text-white sm:px-6 lg:border-r lg:border-b-0 lg:py-6"
+					>
+						{group.title}
+					</h3>
+					<ul class="divide-y divide-violet-300/15">
+						{#each group.services as service (service.name)}
+							<li
+								class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-3 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center sm:gap-x-5 sm:px-6"
 							>
-								{#if service.icon === 'mobile'}
-									<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="1.8"
-											d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
-										/>
-									</svg>
-								{:else if service.icon === 'web'}
-									<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="1.8"
-											d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-										/>
-									</svg>
-								{:else if service.icon === 'database'}
-									<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="1.8"
-											d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"
-										/>
-									</svg>
-								{:else}
-									<svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-										<path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="1.8"
-											d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-										/>
-									</svg>
-								{/if}
-							</div>
-							<span class="font-mono text-xs font-medium tracking-wider text-slate-400 uppercase">
-								{service.subtitle}
-							</span>
-						</div>
-
-						<!-- Título y Descripción -->
-						<h3
-							class="mb-3 text-xl font-bold text-white transition-colors group-hover:text-cyan-300"
-						>
-							{service.title}
-						</h3>
-						<p class="mb-6 text-sm leading-relaxed text-slate-400">
-							{service.description}
-						</p>
-					</div>
-
-					<!-- Tags de tecnologías -->
-					<div class="flex flex-wrap gap-2 border-t border-slate-800/80 pt-4">
-						{#each service.tags as tag}
-							<span
-								class="rounded-md border border-slate-700/50 bg-slate-800/80 px-2.5 py-1 font-mono text-xs text-slate-300"
-							>
-								{tag}
-							</span>
+								<div class="min-w-0">
+									<h4 class="font-semibold text-white">{service.name}</h4>
+									{#if service.description}
+										<p class="mt-1 text-sm leading-relaxed text-zinc-300">{service.description}</p>
+									{/if}
+								</div>
+								<p
+									class="text-right text-sm font-bold text-violet-200 tabular-nums sm:whitespace-nowrap"
+								>
+									{service.price}
+								</p>
+								<div class="col-span-2 justify-self-start sm:col-span-1">
+									<QuoteLink name={service.name} />
+								</div>
+							</li>
 						{/each}
-					</div>
-				</div>
+					</ul>
+				</section>
 			{/each}
 		</div>
+		<div
+			class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-violet-300/15 px-4 py-4 sm:px-5"
+		>
+			<p class="max-w-3xl text-sm leading-relaxed text-zinc-300">
+				Repuestos y licencias de software no incluidos. La atención a domicilio tiene recargo según
+				distancia. Los trabajos de mayor complejidad se cotizan previamente.
+			</p>
+			<a href="#contacto" class="brv-button brv-button-primary">Consultar por otro trabajo</a>
+		</div>
+		{#if showPromotions}
+			<section
+				id="packs-promocionales"
+				class="mt-12 rounded-3xl border border-violet-400/40 bg-violet-950/35 p-4 sm:p-7"
+				aria-labelledby="titulo-packs"
+			>
+				<h3 id="titulo-packs" class="text-2xl font-bold text-white">Promociones de lanzamiento</h3>
+				<p class="mt-2 text-sm text-zinc-300">
+					Válidas hasta el 31 de diciembre de 2026. Repuestos y licencias no incluidos.
+				</p>
+				<dl class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+					{#each packs as pack (pack.name)}
+						<div class="flex flex-col rounded-xl border border-violet-400/25 bg-black/30 p-4">
+							<dt class="text-sm font-medium text-zinc-200">{pack.name}</dt>
+							<dd class="mt-1 text-xl font-bold text-violet-200">{pack.price}</dd>
+							<dd class="mt-3">
+								<ul class="list-disc space-y-1 pl-5 text-sm text-zinc-300">
+									{#each pack.includes as item (item)}<li>{item}</li>{/each}
+								</ul>
+							</dd>
+							<dd class="mt-auto pt-4"><QuoteLink name={pack.name} /></dd>
+						</div>
+					{/each}
+				</dl>
+			</section>
+		{/if}
+
+		{#if topQuotes.length}
+			<section
+				class="mt-12 rounded-2xl border border-violet-400/30 bg-violet-950/30 p-6"
+				aria-labelledby="top-cotizaciones"
+			>
+				<h3 id="top-cotizaciones" class="text-xl font-bold text-white">
+					Top 3 de cotizaciones por WhatsApp
+				</h3>
+				<p class="mt-2 text-sm text-zinc-300">
+					Ordenado por clics acumulados en los botones de cotización.
+				</p>
+				<ol class="mt-4 list-decimal space-y-2 pl-5 text-zinc-200">
+					{#each topQuotes as quote (quote.name)}
+						<li>
+							{quote.name}
+							<span class="text-violet-200"
+								>· {quote.clicks} {quote.clicks === 1 ? 'clic' : 'clics'}</span
+							>
+						</li>
+					{/each}
+				</ol>
+			</section>
+		{/if}
 	</div>
 </section>
