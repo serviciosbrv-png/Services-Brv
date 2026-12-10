@@ -9,7 +9,38 @@
 	import Contact from '$lib/components/Contact.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import FAQ from '$lib/components/FAQ.svelte';
+	import { page } from '$app/state';
+	import { contactEmail, instagramUrl, whatsappUrl } from '$lib/contacts';
 	let { data }: import('./$types').PageProps = $props();
+
+	const siteUrl = $derived(page.url.origin + '/');
+	const ogImage = $derived(page.url.origin + '/og-image.png');
+	const businessJsonLd = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'ComputerStore',
+			name: 'BRV Services',
+			url: siteUrl,
+			logo: page.url.origin + '/brv/logo.png',
+			image: ogImage,
+			description:
+				'Diagnóstico, reparación y mantención de computadores en Linares. Soporte remoto en Chile y desarrollo web a medida.',
+			telephone: '+' + whatsappUrl.split('/').pop(),
+			email: contactEmail,
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'Linares',
+				addressRegion: 'Región del Maule',
+				addressCountry: 'CL'
+			},
+			areaServed: [
+				{ '@type': 'City', name: 'Linares' },
+				{ '@type': 'Country', name: 'Chile' }
+			],
+			priceRange: '$$',
+			sameAs: [instagramUrl]
+		}).replace(/</g, '\\u003c')
+	);
 </script>
 
 <svelte:head>
@@ -31,16 +62,25 @@
 		content="Diagnóstico, reparación y mantenimiento de computadores y notebooks."
 	/>
 	<meta property="og:site_name" content="BRV Services" />
+	<meta property="og:locale" content="es_CL" />
+	<meta property="og:url" content={siteUrl} />
+	<meta property="og:image" content={ogImage} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="BRV Services, servicio técnico computacional en Linares" />
 
 	<!-- Twitter / X -->
-	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content="BRV Services | Servicio técnico computacional" />
 	<meta
 		name="twitter:description"
 		content="Cuéntanos qué le pasa a tu computador y solicita una evaluación."
 	/>
+	<meta name="twitter:image" content={ogImage} />
 
 	<!-- Canonical URL para evitar penalizaciones por contenido duplicado -->
+	<link rel="canonical" href={siteUrl} />
+	{@html '<script type="application/ld+json">' + businessJsonLd + '</' + 'script>'}
 </svelte:head>
 
 <div class="min-h-screen bg-[#0d0814] text-slate-200">
