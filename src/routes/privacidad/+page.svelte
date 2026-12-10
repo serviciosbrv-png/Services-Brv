@@ -20,7 +20,7 @@
 		<h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
 			Política de privacidad
 		</h1>
-		<p class="mt-4 text-sm text-slate-500">Última actualización: 7 de octubre de 2026</p>
+		<p class="mt-4 text-sm text-slate-500">Última actualización: 10 de diciembre de 2026</p>
 
 		<div class="mt-12 space-y-10 text-base leading-8 text-slate-300">
 			<section>
@@ -53,9 +53,10 @@
 				<h2 class="text-2xl font-bold text-white">4. Base del tratamiento y conservación</h2>
 				<p class="mt-3">
 					Tratamos los datos con tu consentimiento al enviar el formulario y, cuando corresponde,
-					para realizar gestiones previas a una contratación. Conservaremos la información sólo
-					durante el tiempo necesario para responder, preparar una propuesta y cumplir obligaciones
-					legales aplicables.
+					para realizar gestiones previas a una contratación. Si no se concreta un servicio,
+					eliminamos la consulta dentro de 12 meses desde el último contacto. Si se concreta,
+					conservamos los datos del servicio mientras lo exijan la garantía y las obligaciones
+					tributarias.
 				</p>
 			</section>
 			<section>
@@ -66,7 +67,9 @@
 					el servicio y prevenir abuso. La verificación antispam utiliza hCaptcha, que puede tratar
 					información técnica de acuerdo con sus propias políticas. Si eliges WhatsApp, el sitio
 					prepara un borrador con los datos de tu consulta y puedes revisarlo antes de enviarlo
-					desde esa plataforma.
+					desde esa plataforma. El sitio está alojado en Vercel. Para destacar los servicios más
+					consultados contamos solo los clics en cada servicio, sin guardar datos de quien hace
+					clic. No vendemos ni cedemos tus datos.
 				</p>
 			</section>
 			<section>
@@ -80,9 +83,10 @@
 			<section>
 				<h2 class="text-2xl font-bold text-white">7. Tus derechos</h2>
 				<p class="mt-3">
-					Puedes solicitar acceso, actualización, rectificación o eliminación de tus datos, así como
-					retirar tu consentimiento, escribiendo al correo indicado. Atenderemos la solicitud
-					conforme a la normativa aplicable.
+					Puedes solicitar acceso, rectificación, eliminación u oposición al tratamiento de tus
+					datos, pedir una copia en un formato de uso común y retirar tu consentimiento, escribiendo
+					al correo indicado. Respondemos dentro de 30 días corridos, conforme a la Ley 19.628 y,
+					desde su entrada en vigencia, la Ley 21.719.
 				</p>
 			</section>
 			<section>
