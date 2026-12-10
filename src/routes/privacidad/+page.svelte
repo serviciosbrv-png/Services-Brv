@@ -53,9 +53,10 @@
 				<h2 class="text-2xl font-bold text-white">4. Base del tratamiento y conservación</h2>
 				<p class="mt-3">
 					Tratamos los datos con tu consentimiento al enviar el formulario y, cuando corresponde,
-					para realizar gestiones previas a una contratación. Si no se concreta un servicio, eliminamos
-					la consulta dentro de 12 meses desde el último contacto. Si se concreta, conservamos los
-					datos del servicio mientras lo exijan la garantía y las obligaciones tributarias.
+					para realizar gestiones previas a una contratación. Si no se concreta un servicio,
+					eliminamos la consulta dentro de 12 meses desde el último contacto. Si se concreta,
+					conservamos los datos del servicio mientras lo exijan la garantía y las obligaciones
+					tributarias.
 				</p>
 			</section>
 			<section>
@@ -66,9 +67,9 @@
 					el servicio y prevenir abuso. La verificación antispam utiliza hCaptcha, que puede tratar
 					información técnica de acuerdo con sus propias políticas. Si eliges WhatsApp, el sitio
 					prepara un borrador con los datos de tu consulta y puedes revisarlo antes de enviarlo
-					desde esa plataforma. El sitio está alojado en Vercel. Para destacar los
-					servicios más consultados contamos solo los clics en cada servicio, sin guardar datos de
-					quien hace clic. No vendemos ni cedemos tus datos.
+					desde esa plataforma. El sitio está alojado en Vercel. Para destacar los servicios más
+					consultados contamos solo los clics en cada servicio, sin guardar datos de quien hace
+					clic. No vendemos ni cedemos tus datos.
 				</p>
 			</section>
 			<section>
