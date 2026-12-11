@@ -18,7 +18,7 @@
 		{
 			question: '¿Dónde dejo mi equipo?',
 			answer:
-				'Recibimos equipos en Guadantún 412, Cumbres de Linares 2, Linares, de lunes a viernes entre 12:00 y 16:00. Escríbenos antes por WhatsApp para coordinar.'
+				'Recibimos equipos en Guadantún 412, Cumbres de Linares 2, Linares, de lunes a viernes entre 12:00 y 16:00, o en otro horario si lo coordinamos. Te atendemos por WhatsApp de lunes a viernes, de 9:00 a 18:00.'
 		},
 		{
 			question: '¿Las reparaciones tienen garantía?',

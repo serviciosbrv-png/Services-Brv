@@ -44,8 +44,8 @@
 			openingHoursSpecification: {
 				'@type': 'OpeningHoursSpecification',
 				dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-				opens: '12:00',
-				closes: '16:00'
+				opens: '09:00',
+				closes: '18:00'
 			},
 			sameAs: [instagramUrl]
 		}).replace(/</g, '\\u003c')

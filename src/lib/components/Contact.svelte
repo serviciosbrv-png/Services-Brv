@@ -218,7 +218,8 @@
 						</div>
 						<span
 							>Recepción de equipos: Guadantún 412, Cumbres de Linares 2, Linares, lunes a viernes
-							de 12:00 a 16:00</span
+							de 12:00 a 16:00 o a convenir. Atención por WhatsApp: lunes a viernes de 9:00 a
+							18:00</span
 						>
 					</div>
 				</div>
