@@ -2,7 +2,7 @@ import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = ({ url }) => {
 	// Las demos usan noindex, así que no se incluyen.
-	const paths = ['/', '/privacidad', '/terminos'];
+	const paths = ['/', '/pack-local', '/privacidad', '/terminos'];
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((path) => `\t<url><loc>${url.origin}${path}</loc></url>`).join('\n')}

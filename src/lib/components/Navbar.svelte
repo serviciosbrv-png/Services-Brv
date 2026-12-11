@@ -5,6 +5,7 @@
 	const navLinks = [
 		{ name: 'Servicios', href: '/#servicios' },
 		{ name: 'Desarrollo', href: '/#desarrollo' },
+		{ name: 'Pack Local', href: '/pack-local' },
 		{ name: 'Portafolio', href: '/#portafolio' },
 		{ name: 'Reseñas', href: '/#clientes' },
 		{ name: 'Cómo funciona', href: '/#proceso' },
