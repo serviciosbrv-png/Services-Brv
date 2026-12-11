@@ -18,7 +18,12 @@
 		{
 			question: '¿Dónde dejo mi equipo?',
 			answer:
-				'Recibimos equipos en Guadantún 412, Cumbres de Linares 2, Linares. Escríbenos antes para coordinar el día y la hora.'
+				'Recibimos equipos en Guadantún 412, Cumbres de Linares 2, Linares, de 12:00 a 16:00. Escríbenos antes por WhatsApp para coordinar el día.'
+		},
+		{
+			question: '¿Las reparaciones tienen garantía?',
+			answer:
+				'Sí. Damos 30 días de garantía en la mano de obra y 6 meses en los repuestos nuevos que instalamos. La garantía queda por escrito en tu orden de servicio.'
 		},
 		{
 			question: '¿Qué medios de pago aceptan?',
