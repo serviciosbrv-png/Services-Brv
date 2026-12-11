@@ -10,6 +10,7 @@
 	import Contact from '$lib/components/Contact.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import FAQ from '$lib/components/FAQ.svelte';
+	import WhatsAppFloat from '$lib/components/WhatsAppFloat.svelte';
 	import { page } from '$app/state';
 	import { contactEmail, instagramUrl, whatsappUrl } from '$lib/contacts';
 	let { data }: import('./$types').PageProps = $props();
@@ -103,4 +104,5 @@
 		<Contact />
 	</main>
 	<Footer />
+	<WhatsAppFloat />
 </div>

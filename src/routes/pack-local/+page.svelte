@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import WhatsAppFloat from '$lib/components/WhatsAppFloat.svelte';
 	import { whatsappUrl } from '$lib/contacts';
 	import { packPlans, packProducts, packSteps, packWhatsappText } from '$lib/pack-local';
 
@@ -172,4 +173,5 @@
 		</section>
 	</main>
 	<Footer />
+	<WhatsAppFloat text={packWhatsappText} />
 </div>

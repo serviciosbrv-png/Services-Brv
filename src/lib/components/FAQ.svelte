@@ -11,6 +11,11 @@
 				'Sí. Revisamos el equipo y te enviamos una cotización para que decidas si quieres continuar.'
 		},
 		{
+			question: '¿Atienden a domicilio o a distancia?',
+			answer:
+				'Sí. Damos soporte remoto en todo Chile y atención a domicilio en Linares, con un recargo según la distancia.'
+		},
+		{
 			question: '¿Qué información debo enviar para solicitar soporte?',
 			answer:
 				'Indica el tipo de equipo, su marca y modelo si los conoces, y qué ocurre al intentar usarlo.'
