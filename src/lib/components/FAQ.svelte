@@ -16,6 +16,15 @@
 				'Sí. Damos soporte remoto en todo Chile y atención a domicilio en Linares, con un recargo según la distancia.'
 		},
 		{
+			question: '¿Dónde dejo mi equipo?',
+			answer:
+				'Recibimos equipos en Guadantún 412, Cumbres de Linares 2, Linares. Escríbenos antes para coordinar el día y la hora.'
+		},
+		{
+			question: '¿Qué medios de pago aceptan?',
+			answer: 'Efectivo, transferencia y tarjeta.'
+		},
+		{
 			question: '¿Qué información debo enviar para solicitar soporte?',
 			answer:
 				'Indica el tipo de equipo, su marca y modelo si los conoces, y qué ocurre al intentar usarlo.'
