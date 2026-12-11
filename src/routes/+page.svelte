@@ -9,6 +9,7 @@
 	import Contact from '$lib/components/Contact.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import FAQ from '$lib/components/FAQ.svelte';
+	import WhatsAppFloat from '$lib/components/WhatsAppFloat.svelte';
 	import { page } from '$app/state';
 	import { contactEmail, instagramUrl, whatsappUrl } from '$lib/contacts';
 	let { data }: import('./$types').PageProps = $props();
@@ -29,6 +30,7 @@
 			email: contactEmail,
 			address: {
 				'@type': 'PostalAddress',
+				streetAddress: 'Guadantún 412, Cumbres de Linares 2',
 				addressLocality: 'Linares',
 				addressRegion: 'Región del Maule',
 				addressCountry: 'CL'
@@ -38,6 +40,13 @@
 				{ '@type': 'Country', name: 'Chile' }
 			],
 			priceRange: '$$',
+			paymentAccepted: 'Efectivo, transferencia, tarjeta',
+			openingHoursSpecification: {
+				'@type': 'OpeningHoursSpecification',
+				dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+				opens: '09:00',
+				closes: '18:00'
+			},
 			sameAs: [instagramUrl]
 		}).replace(/</g, '\\u003c')
 	);
@@ -101,4 +110,5 @@
 		<Contact />
 	</main>
 	<Footer />
+	<WhatsAppFloat />
 </div>

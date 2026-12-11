@@ -11,6 +11,25 @@
 				'Sí. Revisamos el equipo y te enviamos una cotización para que decidas si quieres continuar.'
 		},
 		{
+			question: '¿Atienden a domicilio o a distancia?',
+			answer:
+				'Sí. Damos soporte remoto en todo Chile y atención a domicilio en Linares, con un recargo según la distancia.'
+		},
+		{
+			question: '¿Dónde dejo mi equipo?',
+			answer:
+				'Recibimos equipos en Guadantún 412, Cumbres de Linares 2, Linares, de lunes a viernes entre 12:00 y 16:00, o en otro horario si lo coordinamos. Te atendemos por WhatsApp de lunes a viernes, de 9:00 a 18:00.'
+		},
+		{
+			question: '¿Las reparaciones tienen garantía?',
+			answer:
+				'Sí. Damos 30 días de garantía en la mano de obra y 6 meses en los repuestos nuevos que instalamos. La garantía queda por escrito en tu orden de servicio.'
+		},
+		{
+			question: '¿Qué medios de pago aceptan?',
+			answer: 'Efectivo, transferencia y tarjeta.'
+		},
+		{
 			question: '¿Qué información debo enviar para solicitar soporte?',
 			answer:
 				'Indica el tipo de equipo, su marca y modelo si los conoces, y qué ocurre al intentar usarlo.'
