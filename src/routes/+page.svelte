@@ -30,6 +30,7 @@
 			email: contactEmail,
 			address: {
 				'@type': 'PostalAddress',
+				streetAddress: 'Guadantún 412, Cumbres de Linares 2',
 				addressLocality: 'Linares',
 				addressRegion: 'Región del Maule',
 				addressCountry: 'CL'
@@ -39,6 +40,7 @@
 				{ '@type': 'Country', name: 'Chile' }
 			],
 			priceRange: '$$',
+			paymentAccepted: 'Efectivo, transferencia, tarjeta',
 			sameAs: [instagramUrl]
 		}).replace(/</g, '\\u003c')
 	);

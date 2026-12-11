@@ -216,7 +216,10 @@
 						>
 							<span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
 						</div>
-						<span>Linares, Región del Maule</span>
+						<span
+							>Recepción de equipos: Guadantún 412, Cumbres de Linares 2, Linares, Región del
+							Maule</span
+						>
 					</div>
 				</div>
 			</div>
