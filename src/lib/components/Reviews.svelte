@@ -2,6 +2,7 @@
 	import { whatsappUrl } from '$lib/contacts';
 	import { clientReviewGroups } from '$lib/portfolio';
 
+	const hasReviews = clientReviewGroups.some((group) => group.reviews.length > 0);
 	let reviewLink = $state('');
 	let errorMessage = $state('');
 
@@ -37,29 +38,36 @@
 <section id="clientes" class="border-y border-violet-300/15 bg-[#110b1c] py-14 sm:py-20">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Reseñas de clientes</h2>
-		<div class="mt-6 grid gap-4 md:grid-cols-2">
-			{#each clientReviewGroups as group (group.id)}
-				<section aria-labelledby={group.id} class="brv-card rounded-2xl p-5 sm:p-6">
-					<h3 id={group.id} class="text-lg font-bold text-white">{group.title}</h3>
-					{#each group.reviews as client}
-						<figure class="mt-4 border-t border-violet-300/15 pt-4">
-							{#if client.rating}
-								<p class="mb-2 text-sm font-semibold text-violet-200">
-									Calificación: {client.rating} de 5
-								</p>
-							{/if}
-							<blockquote class="leading-relaxed text-zinc-200">{client.comment}</blockquote>
-							<figcaption class="mt-3 text-sm text-violet-200">
-								{client.name}{#if client.business}
-									· {client.business}{/if}
-							</figcaption>
-						</figure>
-					{:else}
-						<p class="mt-3 text-sm text-zinc-300">Aún no hay reseñas publicadas.</p>
-					{/each}
-				</section>
-			{/each}
-		</div>
+		{#if hasReviews}
+			<div class="mt-6 grid gap-4 md:grid-cols-2">
+				{#each clientReviewGroups as group (group.id)}
+					<section aria-labelledby={group.id} class="brv-card rounded-2xl p-5 sm:p-6">
+						<h3 id={group.id} class="text-lg font-bold text-white">{group.title}</h3>
+						{#each group.reviews as client}
+							<figure class="mt-4 border-t border-violet-300/15 pt-4">
+								{#if client.rating}
+									<p class="mb-2 text-sm font-semibold text-violet-200">
+										Calificación: {client.rating} de 5
+									</p>
+								{/if}
+								<blockquote class="leading-relaxed text-zinc-200">{client.comment}</blockquote>
+								<figcaption class="mt-3 text-sm text-violet-200">
+									{client.name}{#if client.business}
+										· {client.business}{/if}
+								</figcaption>
+							</figure>
+						{:else}
+							<p class="mt-3 text-sm text-zinc-300">Aún no hay reseñas publicadas.</p>
+						{/each}
+					</section>
+				{/each}
+			</div>
+		{:else}
+			<p class="mt-3 max-w-2xl text-zinc-300">
+				Estamos comenzando a publicar las opiniones de nuestros clientes. Si ya trabajaste con
+				nosotros, cuéntanos cómo te fue.
+			</p>
+		{/if}
 
 		<section aria-labelledby="dejar-resena" class="brv-card mt-8 rounded-2xl p-5 sm:p-6">
 			<h3 id="dejar-resena" class="text-lg font-bold text-white">Deja tu reseña</h3>
