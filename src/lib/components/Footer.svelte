@@ -3,8 +3,12 @@
 	import { instagramUrl } from '$lib/contacts';
 
 	// Acceso del equipo BRV al Panel BRV. Solo se muestra si PUBLIC_PANEL_URL tiene una
-	// dirección https (el panel publicado). Sin la variable, el enlace no aparece.
-	const panelUrl = (env.PUBLIC_PANEL_URL ?? '').startsWith('https://') ? env.PUBLIC_PANEL_URL : '';
+	// dirección https (el panel publicado) o local (http://127.0.0.1 o localhost, para probar
+	// en el PC). Sin la variable, el enlace no aparece.
+	const rawPanelUrl = env.PUBLIC_PANEL_URL ?? '';
+	const panelUrl = /^(https:\/\/|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/)/.test(rawPanelUrl)
+		? rawPanelUrl
+		: '';
 
 	const currentYear = new Date().getFullYear();
 </script>
