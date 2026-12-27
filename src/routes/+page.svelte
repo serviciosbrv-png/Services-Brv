@@ -3,6 +3,7 @@
 	import Hero from '$lib/components/Hero.svelte';
 	import Services from '$lib/components/Services.svelte';
 	import Development from '$lib/components/Development.svelte';
+	import LocalPack from '$lib/components/LocalPack.svelte';
 	import Portfolio from '$lib/components/Portfolio.svelte';
 	import Reviews from '$lib/components/Reviews.svelte';
 	import Workflow from '$lib/components/Workflow.svelte';
@@ -102,6 +103,7 @@
 	<main id="contenido" class="pt-20" tabindex="-1">
 		<Hero />
 		<Services topQuotes={data.topQuotes} />
+		<LocalPack />
 		<Development />
 		<Portfolio />
 		<Reviews />

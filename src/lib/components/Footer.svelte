@@ -1,5 +1,14 @@
 <script>
+	import { env } from '$env/dynamic/public';
 	import { instagramUrl } from '$lib/contacts';
+
+	// Acceso del equipo BRV al Panel BRV. Solo se muestra si PUBLIC_PANEL_URL tiene una
+	// dirección https (el panel publicado) o local (http://127.0.0.1 o localhost, para probar
+	// en el PC). Sin la variable, el enlace no aparece.
+	const rawPanelUrl = env.PUBLIC_PANEL_URL ?? '';
+	const panelUrl = /^(https:\/\/|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/)/.test(rawPanelUrl)
+		? rawPanelUrl
+		: '';
 
 	const currentYear = new Date().getFullYear();
 </script>
@@ -27,6 +36,13 @@
 				<a href={instagramUrl} class="transition-colors hover:text-violet-300">Instagram</a>
 				<a href="/privacidad" class="transition-colors hover:text-violet-400">Privacidad</a>
 				<a href="/terminos" class="transition-colors hover:text-violet-400">Términos</a>
+				{#if panelUrl}
+					<a
+						href={panelUrl}
+						rel="nofollow noopener"
+						class="text-slate-500 transition-colors hover:text-violet-400">Acceso equipo</a
+					>
+				{/if}
 			</div>
 
 			<!-- Copyright Dinámico -->
