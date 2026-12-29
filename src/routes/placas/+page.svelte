@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { abreResena } from '$lib/enlace-resenas';
 
 	let { data, form } = $props();
 	let copiado = $state('');
@@ -15,13 +16,31 @@
 		});
 	const veces = (n: number, medio: string) => `${n} ${n === 1 ? 'vez' : 'veces'} por ${medio}`;
 
+	const placas = $derived(
+		data.pedida ? data.placas.filter((p) => p.codigo === data.pedida) : data.placas
+	);
+	const total = (usos: { qr: number; nfc: number }) => usos.qr + usos.nfc;
+
+	/** Texto para mandarle al local. Habla de aperturas: Google no informa quién dejó reseña. */
+	function informe(p: (typeof data.placas)[number]) {
+		const lineas = [
+			`Informe de tu placa de reseñas${p.nombre ? `: ${p.nombre}` : ''}`,
+			`Este mes se abrió ${veces(p.mes.nfc, 'NFC')} y ${veces(p.mes.qr, 'QR')}.`,
+			`El mes pasado se abrió ${total(p.mesPasado)} ${total(p.mesPasado) === 1 ? 'vez' : 'veces'} en total.`
+		];
+		if (p.antes !== undefined && p.ahora !== undefined) {
+			lineas.push(`Reseñas en Google: ${p.antes} al instalarla, ${p.ahora} ahora.`);
+		}
+		return lineas.join('\n');
+	}
+
 	async function copia(texto: string) {
 		try {
 			await navigator.clipboard.writeText(texto);
 			copiado = texto;
 			setTimeout(() => (copiado = copiado === texto ? '' : copiado), 2500);
 		} catch {
-			prompt('Copia el enlace:', texto);
+			prompt('Copia el texto:', texto);
 		}
 	}
 </script>
@@ -77,6 +96,10 @@
 			<p class="mt-8 text-lg">No se pudieron cargar las placas. Recarga la página en un momento.</p>
 		{:else if data.vista === 'clave'}
 			<form method="POST" action="?/entrar" use:enhance class="mt-8 max-w-sm">
+				{#if data.pedida}
+					<input type="hidden" name="c" value={data.pedida} />
+					<p class="mb-4">Entra para activar la placa <strong>{data.pedida}</strong>.</p>
+				{/if}
 				<label class="font-semibold" for="clave">Clave</label>
 				<input
 					id="clave"
@@ -92,46 +115,60 @@
 				<button class="brv-button brv-button-primary mt-4">Entrar</button>
 			</form>
 		{:else}
-			<form method="POST" action="?/crear" use:enhance class="brv-card mt-8 rounded-2xl p-5 sm:p-6">
-				<h2 class="text-xl font-bold text-white">Nueva placa</h2>
-				<p class="mt-1 text-slate-300">
-					Puedes dejar todo vacío para imprimirla ahora y asignarle el local después.
+			{#if data.pedida}
+				<p class="mt-8">
+					<a href="/placas" class="underline underline-offset-4">Ver todas las placas</a>
 				</p>
-				<div class="mt-4 grid gap-4 sm:grid-cols-2">
-					<div>
-						<label class="font-semibold" for="nuevo-nombre">Local</label>
-						<input
-							id="nuevo-nombre"
-							name="nombre"
-							maxlength="80"
-							class={campo}
-							value={form?.accion === 'crear' && 'nombre' in form ? form.nombre : ''}
-						/>
-					</div>
-					<div>
-						<label class="font-semibold" for="nuevo-url">Enlace de reseñas o Place ID</label>
-						<input
-							id="nuevo-url"
-							name="url"
-							class={campo}
-							value={form?.accion === 'crear' && 'url' in form ? form.url : ''}
-						/>
-					</div>
-				</div>
-				{#if form?.accion === 'crear' && 'error' in form}
-					<p class="mt-3 text-rose-300" role="alert">{form.error}</p>
+				{#if !placas.length}
+					<p class="mt-4 text-lg">No hay una placa con el código {data.pedida}.</p>
 				{/if}
-				<button class="brv-button brv-button-primary mt-4">Crear placa</button>
-			</form>
+			{:else}
+				<form
+					method="POST"
+					action="?/crear"
+					use:enhance
+					class="brv-card mt-8 rounded-2xl p-5 sm:p-6"
+				>
+					<h2 class="text-xl font-bold text-white">Nueva placa</h2>
+					<p class="mt-1 text-slate-300">
+						Puedes dejar todo vacío para imprimirla ahora y asignarle el local después.
+					</p>
+					<div class="mt-4 grid gap-4 sm:grid-cols-2">
+						<div>
+							<label class="font-semibold" for="nuevo-nombre">Local</label>
+							<input
+								id="nuevo-nombre"
+								name="nombre"
+								maxlength="80"
+								class={campo}
+								value={form?.accion === 'crear' && 'nombre' in form ? form.nombre : ''}
+							/>
+						</div>
+						<div>
+							<label class="font-semibold" for="nuevo-url">Enlace de reseñas o Place ID</label>
+							<input
+								id="nuevo-url"
+								name="url"
+								class={campo}
+								value={form?.accion === 'crear' && 'url' in form ? form.url : ''}
+							/>
+						</div>
+					</div>
+					{#if form?.accion === 'crear' && 'error' in form}
+						<p class="mt-3 text-rose-300" role="alert">{form.error}</p>
+					{/if}
+					<button class="brv-button brv-button-primary mt-4">Crear placa</button>
+				</form>
 
-			{#if !data.placas.length}
-				<p class="mt-8 text-slate-300">
-					Aún no hay placas. Crea la primera y copia su enlace en el editor.
-				</p>
+				{#if !data.placas.length}
+					<p class="mt-8 text-slate-300">
+						Aún no hay placas. Crea la primera y copia su enlace en el editor.
+					</p>
+				{/if}
 			{/if}
 
 			<ul class="mt-8 space-y-6">
-				{#each data.placas as placa (placa.codigo)}
+				{#each placas as placa (placa.codigo)}
 					{@const propio = form && 'codigo' in form && form.codigo === placa.codigo}
 					<li class="border-t border-violet-300/25 pt-6">
 						<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -143,7 +180,9 @@
 							</p>
 						</div>
 						<p class="mt-1 text-slate-300">
-							Se ha usado {veces(placa.qr, 'QR')} y {veces(placa.nfc, 'NFC')}.
+							Este mes se abrió {veces(placa.mes.nfc, 'NFC')} y {veces(placa.mes.qr, 'QR')}. El mes
+							pasado,
+							{total(placa.mesPasado)} en total. Desde el inicio, {total(placa)}.
 						</p>
 						<form
 							method="POST"
@@ -174,6 +213,39 @@
 									placeholder="Enlace de reseñas o Place ID"
 								/>
 							</div>
+							<div>
+								<label class="font-semibold" for="antes-{placa.codigo}"
+									>Reseñas en Google al instalarla</label
+								>
+								<input
+									id="antes-{placa.codigo}"
+									name="antes"
+									type="number"
+									min="0"
+									max="999999"
+									class={campo}
+									value={placa.antes ?? ''}
+								/>
+							</div>
+							<div>
+								<label class="font-semibold" for="ahora-{placa.codigo}">Reseñas en Google hoy</label
+								>
+								<input
+									id="ahora-{placa.codigo}"
+									name="ahora"
+									type="number"
+									min="0"
+									max="999999"
+									class={campo}
+									value={placa.ahora ?? ''}
+								/>
+							</div>
+							{#if placa.url && !abreResena(placa.url)}
+								<p class="rounded-lg bg-amber-300 px-4 py-3 text-black sm:col-span-2">
+									Este enlace puede abrir la ficha y no la ventana de estrellas. Pruébalo, o usa el
+									enlace que termina en /review o el Place ID.
+								</p>
+							{/if}
 							<div class="flex flex-wrap items-center gap-3 sm:col-span-2">
 								<button class="brv-button brv-button-primary">Guardar cambio</button>
 								{#if placa.url}
@@ -182,6 +254,15 @@
 										target="_blank"
 										rel="noopener noreferrer"
 										class="brv-button brv-button-secondary">Probar destino</a
+									>
+								{/if}
+								{#if placa.url}
+									{@const texto = informe(placa)}
+									<button
+										type="button"
+										class="brv-button brv-button-secondary"
+										onclick={() => copia(texto)}
+										>{copiado === texto ? 'Informe copiado' : 'Copiar informe'}</button
 									>
 								{/if}
 								{#if propio && form && 'error' in form}

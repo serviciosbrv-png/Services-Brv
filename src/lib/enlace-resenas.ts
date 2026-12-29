@@ -10,6 +10,10 @@ const HOSTS = new Set([
 	'google.cl'
 ]);
 
+/** Dice si el enlace abre directo la ventana para escribir la reseña, y no solo la ficha. */
+export const abreResena = (url: string) =>
+	/^https:\/\/(g\.page\/r\/[^/]+\/review|search\.google\.com\/local\/writereview\?)/.test(url);
+
 /** Devuelve el enlace de reseñas listo para guardar, o null si no es de Google. */
 export function enlaceResenas(texto: string): string | null {
 	const valor = texto.trim();

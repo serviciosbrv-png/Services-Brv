@@ -22,7 +22,8 @@ export const load: PageServerLoad = async ({ cookies, setHeaders, url }) => {
 	setHeaders({ 'cache-control': 'no-store', 'x-robots-tag': 'noindex' });
 	const prueba = dev && !env.VERCEL;
 	const origen = prueba ? url.origin : env.BRV_PLACAS_ORIGEN || 'https://services-brv.vercel.app';
-	const base = { prueba, origen, libre: accesoLibre() };
+	const pedida = url.searchParams.get('c') ?? '';
+	const base = { prueba, origen, libre: accesoLibre(), pedida: esCodigo(pedida) ? pedida : '' };
 	if (!hayAlmacen() || !(hayClave() || accesoLibre())) {
 		return { ...base, vista: 'cerrada' as const, placas: [] };
 	}
@@ -34,11 +35,14 @@ export const load: PageServerLoad = async ({ cookies, setHeaders, url }) => {
 	}
 };
 
+const panel = (codigo: string) => (esCodigo(codigo) ? `/placas?c=${codigo}` : '/placas');
+const cuenta = (texto: string) => (/^\d{1,6}$/.test(texto) ? Number(texto) : undefined);
 const texto = (datos: FormData, campo: string) => String(datos.get(campo) ?? '').trim();
 
 export const actions: Actions = {
 	entrar: async ({ request, cookies, getClientAddress }) => {
-		const clave = String((await request.formData()).get('clave') ?? '');
+		const datos = await request.formData();
+		const clave = String(datos.get('clave') ?? '');
 		let puede: boolean;
 		try {
 			puede = await puedeIntentar(getClientAddress());
@@ -61,7 +65,7 @@ export const actions: Actions = {
 			secure: !dev,
 			maxAge: DURACION
 		});
-		redirect(303, '/placas');
+		redirect(303, panel(texto(datos, 'c')));
 	},
 	salir: async ({ cookies }) => {
 		cookies.delete(COOKIE, { path: '/placas' });
@@ -89,7 +93,13 @@ export const actions: Actions = {
 		if (!esCodigo(codigo)) return fail(400, { accion: 'guardar', codigo, error: NO_GUARDO });
 		if (destino === null) return fail(400, { accion: 'guardar', codigo, error: NO_ENLACE });
 		try {
-			if (!(await guardaPlaca(codigo, texto(datos, 'nombre').slice(0, 80), destino))) {
+			const cambio = {
+				nombre: texto(datos, 'nombre').slice(0, 80),
+				url: destino,
+				antes: cuenta(texto(datos, 'antes')),
+				ahora: cuenta(texto(datos, 'ahora'))
+			};
+			if (!(await guardaPlaca(codigo, cambio))) {
 				return fail(404, { accion: 'guardar', codigo, error: 'Esa placa ya no existe.' });
 			}
 			return { accion: 'guardar', codigo };

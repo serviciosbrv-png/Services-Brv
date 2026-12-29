@@ -21,5 +21,8 @@ export const load: PageServerLoad = async ({ params, url, setHeaders }) => {
 		await cuentaUso(codigo, url.searchParams.has('n') ? 'nfc' : 'qr').catch(() => {});
 		redirect(302, destino);
 	}
-	return { estado: falla ? 'falla' : placa ? 'sin-enlace' : 'desconocida' } as const;
+	return {
+		codigo,
+		estado: falla ? 'falla' : placa ? 'sin-enlace' : 'desconocida'
+	} as const;
 };

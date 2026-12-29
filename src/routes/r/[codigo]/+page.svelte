@@ -39,5 +39,12 @@
 			{/if}
 			<a href={whatsappUrl} class="brv-button brv-button-secondary">Avisar a BRV Services</a>
 		</div>
+		{#if data.estado === 'sin-enlace'}
+			<p class="mt-10 text-slate-300">
+				<a href="/placas?c={data.codigo}" class="inline-block py-2 underline underline-offset-4"
+					>Soy de BRV: activar la placa {data.codigo}</a
+				>
+			</p>
+		{/if}
 	</div>
 </main>
