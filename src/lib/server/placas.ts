@@ -1,5 +1,6 @@
 import { randomInt } from 'node:crypto';
 import { readFile, rename, writeFile } from 'node:fs/promises';
+import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import { hasRedis, redisCommand } from '$lib/server/redis';
 
@@ -8,14 +9,15 @@ export type PlacaConUsos = Placa & { codigo: string; qr: number; nfc: number };
 
 const PLACAS = 'brv:placas';
 const USOS = 'brv:placas:usos';
-const ARCHIVO = '.brv-placas.json';
+// En Railway apunta al volumen: /data/placas.json
+const ARCHIVO = env.BRV_PLACAS_ARCHIVO || '.brv-placas.json';
 // Sin 0, 1, i, l, o: se confunden al leer el código en una placa.
 const LETRAS = 'abcdefghjkmnpqrstuvwxyz23456789';
 
 type Datos = { placas: Record<string, Placa>; usos: Record<string, number> };
 
 export const esCodigo = (texto: string) => /^[a-z2-9]{5}$/.test(texto);
-export const hayAlmacen = () => hasRedis() || !env.VERCEL;
+export const hayAlmacen = () => hasRedis() || Boolean(env.BRV_PLACAS_ARCHIVO) || dev;
 
 async function leeLocal(): Promise<Datos> {
 	try {
