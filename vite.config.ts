@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
-import adapter from '@sveltejs/adapter-vercel';
+import adapterNode from '@sveltejs/adapter-node';
+import adapterVercel from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
@@ -13,7 +14,8 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			adapter: adapter()
+			// Railway define RAILWAY_ENVIRONMENT_NAME al compilar; allí va un servidor Node.
+			adapter: process.env.RAILWAY_ENVIRONMENT_NAME ? adapterNode() : adapterVercel()
 		})
 	]
 });
