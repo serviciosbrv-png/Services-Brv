@@ -34,6 +34,8 @@ Cada placa lleva un código de cinco caracteres. El QR abre `/r/<código>` y el 
 
 En desarrollo local, los datos quedan en `.brv-placas.json` y `/placas` se abre sin clave. En Vercel se necesita una base Upstash Redis y `BRV_PLACAS_CLAVE` (12 caracteres o más); sin ellas la página queda cerrada. Al conectar Upstash desde Storage, Vercel agrega `KV_REST_API_URL` y `KV_REST_API_TOKEN`, que ya se reconocen; también sirven `BRV_REDIS_REST_URL` y `BRV_REDIS_REST_TOKEN`, que además activan el ranking de cotizaciones. Cambiar la clave cierra las sesiones abiertas.
 
+Upstash borra las bases gratuitas sin actividad durante unos 30 días. `vercel.json` consulta `/api/placas-activas` una vez al día para que eso no ocurra.
+
 Los enlaces impresos usan `https://services-brv.vercel.app`. Si el sitio cambia de dominio, define `BRV_PLACAS_ORIGEN` y mantén la dirección anterior funcionando: las placas ya impresas dependen de ella.
 
 Pruebas: `node --test --experimental-strip-types tests/enlace-resenas.test.ts`.
