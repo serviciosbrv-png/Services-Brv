@@ -4,8 +4,17 @@ import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import { hasRedis, redisCommand } from '$lib/server/redis';
 
-export type Placa = { nombre: string; url: string; creada: string; cambiada: string };
-export type PlacaConUsos = Placa & { codigo: string; qr: number; nfc: number };
+export type Placa = {
+	nombre: string;
+	url: string;
+	creada: string;
+	cambiada: string;
+	/** Reseñas que tenía el local en Google al instalar la placa, y las que tiene ahora. */
+	antes?: number;
+	ahora?: number;
+};
+type Usos = { qr: number; nfc: number };
+export type PlacaConUsos = Placa & Usos & { codigo: string; mes: Usos; mesPasado: Usos };
 
 const PLACAS = 'brv:placas';
 const USOS = 'brv:placas:usos';
@@ -18,6 +27,21 @@ type Datos = { placas: Record<string, Placa>; usos: Record<string, number> };
 
 export const esCodigo = (texto: string) => /^[a-z2-9]{5}$/.test(texto);
 export const hayAlmacen = () => hasRedis() || Boolean(env.BRV_PLACAS_ARCHIVO) || dev;
+
+/** Mes en hora de Chile, como 2026-12. */
+export function mesChile(fecha = new Date()) {
+	const partes = new Intl.DateTimeFormat('en', {
+		timeZone: 'America/Santiago',
+		year: 'numeric',
+		month: '2-digit'
+	}).formatToParts(fecha);
+	const valor = (tipo: string) => partes.find((p) => p.type === tipo)!.value;
+	return `${valor('year')}-${valor('month')}`;
+}
+export function mesAnterior(mes: string) {
+	const [a, m] = mes.split('-').map(Number);
+	return m === 1 ? `${a - 1}-12` : `${a}-${String(m - 1).padStart(2, '0')}`;
+}
 
 async function leeLocal(): Promise<Datos> {
 	try {
@@ -58,12 +82,18 @@ export async function listaPlacas(): Promise<PlacaConUsos[]> {
 	} else {
 		Object.assign(datos, await leeLocal());
 	}
+	const mes = mesChile();
+	const usos = (codigo: string, sufijo = '') => ({
+		qr: datos.usos[`${codigo}:qr${sufijo}`] ?? 0,
+		nfc: datos.usos[`${codigo}:nfc${sufijo}`] ?? 0
+	});
 	return Object.entries(datos.placas)
 		.map(([codigo, placa]) => ({
 			codigo,
 			...placa,
-			qr: datos.usos[`${codigo}:qr`] ?? 0,
-			nfc: datos.usos[`${codigo}:nfc`] ?? 0
+			...usos(codigo),
+			mes: usos(codigo, ':' + mes),
+			mesPasado: usos(codigo, ':' + mesAnterior(mes))
 		}))
 		.sort((a, b) => b.creada.localeCompare(a.creada) || a.codigo.localeCompare(b.codigo));
 }
@@ -91,17 +121,25 @@ export async function creaPlaca(nombre: string, url: string) {
 	throw new Error('No se pudo crear un código libre.');
 }
 
-export async function guardaPlaca(codigo: string, nombre: string, url: string) {
+export async function guardaPlaca(
+	codigo: string,
+	cambio: Pick<Placa, 'nombre' | 'url' | 'antes' | 'ahora'>
+) {
 	const actual = await leePlaca(codigo);
 	if (!actual) return false;
-	const placa: Placa = { ...actual, nombre, url, cambiada: new Date().toISOString() };
+	const placa: Placa = { ...actual, ...cambio, cambiada: new Date().toISOString() };
 	if (hasRedis()) await redisCommand(['HSET', PLACAS, codigo, JSON.stringify(placa)]);
 	else await cambiaLocal((datos) => void (datos.placas[codigo] = placa));
 	return true;
 }
 
 export async function cuentaUso(codigo: string, medio: 'qr' | 'nfc') {
-	const campo = `${codigo}:${medio}`;
-	if (hasRedis()) await redisCommand(['HINCRBY', USOS, campo, '1']);
-	else await cambiaLocal((datos) => void (datos.usos[campo] = (datos.usos[campo] ?? 0) + 1));
+	const campos = [`${codigo}:${medio}`, `${codigo}:${medio}:${mesChile()}`];
+	if (hasRedis()) {
+		await Promise.all(campos.map((campo) => redisCommand(['HINCRBY', USOS, campo, '1'])));
+		return;
+	}
+	await cambiaLocal((datos) => {
+		for (const campo of campos) datos.usos[campo] = (datos.usos[campo] ?? 0) + 1;
+	});
 }

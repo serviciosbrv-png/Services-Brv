@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { enlaceResenas } from '../src/lib/enlace-resenas.ts';
+import { abreResena, enlaceResenas } from '../src/lib/enlace-resenas.ts';
 
 test('acepta los enlaces de reseñas de Google', () => {
 	for (const url of [
@@ -31,4 +31,11 @@ test('rechaza todo lo demás', () => {
 		'https://sitio.com/?google.com'
 	])
 		assert.equal(enlaceResenas(url), null, url);
+});
+
+test('reconoce los enlaces que abren la ventana de reseña', () => {
+	assert.ok(abreResena('https://g.page/r/abc123/review'));
+	assert.ok(abreResena('https://search.google.com/local/writereview?placeid=ChIJabc'));
+	assert.ok(!abreResena('https://maps.app.goo.gl/abc'));
+	assert.ok(!abreResena('https://g.page/mi-local'));
 });
